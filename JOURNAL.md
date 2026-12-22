@@ -1,0 +1,22 @@
+# Dated history
+
+Times are UTC, 22 December 2026. The commit dates of this repository are later than the results: the work was first recorded in a private repository.
+
+| Time | Step |
+|---|---|
+| before 18:40 | Direct scan: least starts 28, 262713, 4832865179; 24 four-term starts below 10^10, 411 below 10^11, no five-term start |
+| 18:40 | Valentin Strach confirms the four-term minimum and the count 24 with a separately written program |
+| about 18:43 | Core method: five-term run starting at 677492519734578 |
+| 18:45 | Valentin Strach confirms the five terms |
+| 18:57 | All cores of length five with at most 14 digits enumerated: least start 677492519734578 |
+| 19:00 | Second exhaustive program, without the theory: 20 starts below 10^15, same minimum |
+| 19:01 | Article published: <https://progresser-en-maths.com/produit-des-chiffres/> |
+| 19:01 | No core of length six with 15 digits |
+| 19:03 | First Lean version: five terms, infinity, multiple of 10, at most 100 terms |
+| 19:12 | No core of length six with 16 digits: a six-term start has at least 18 digits |
+| 19:15 | Bound lowered from 100 to 72, proved in Lean; unbounded steps added |
+| 20:19 | No core of length six with 17 or 18 digits (`data/six_term_cores_t_17_18.log`): a six-term start has at least 20 digits |
+| 20:52 | **First run of six terms.** The search at `t = 19` gives the core s = 1696058545166015625, B = 64763595789161881616, Q = 4740548198400, completed to n = 55555555555555647635957891618816165555555555557777 (50 digits), p = 16960585451660156250000000000000000 (`code/verify_six_terms.py`) |
+| 20:54 | A second step at `t = 19`: s = 1594922521797752112, B = 18363769724543983115, Q = 592568524800, completed with k = 9 to n = 355555557718363769724543983115779999999 (39 digits), p = 1594922521797752112000000000 |
+| 20:57 | Lean: existence of the run of six terms, infinity, unbounded steps |
+| 22:12 | Search at `t = 19` complete (`data/six_term_cores_t_19.log`): six cores, three steps; none gives a start shorter than 39 digits. The least six-term start has between 21 and 39 digits |

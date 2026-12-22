@@ -1,0 +1,86 @@
+# Runs of integers with a constant digit product
+
+Let `P(n)` be the product of the decimal digits of `n`, and iterate `n -> n + P(n)`. A **run of length L** is a sequence of `L` successive terms with the same nonzero digit product `p`; it is then an arithmetic progression `n, n + p, ..., n + (L-1)p`.
+
+Two-term and three-term runs are OEIS [A327750](https://oeis.org/A327750) and [A340907](https://oeis.org/A340907). In A340907 (2021) Bernard Schott asked whether longer runs exist. This repository contains runs of five and of six terms, the least starts for lengths 2 to 5, a proof that no run has more than 72 terms, and a Lean 4 formalisation.
+
+| term | digit product |
+|---:|---:|
+| 677492519734578 | 22404211200 |
+| 677514923945778 | 22404211200 |
+| 677537328156978 | 22404211200 |
+| 677559732368178 | 22404211200 |
+| 677582136579378 | 22404211200 |
+| 677604540790578 | 0 |
+
+| term | digit product |
+|---:|---:|
+| 355555557718363769724543983115779999999 | 1594922521797752112000000000 |
+| 355555557719958692246341735227779999999 | 1594922521797752112000000000 |
+| 355555557721553614768139487339779999999 | 1594922521797752112000000000 |
+| 355555557723148537289937239451779999999 | 1594922521797752112000000000 |
+| 355555557724743459811734991563779999999 | 1594922521797752112000000000 |
+| 355555557726338382333532743675779999999 | 1594922521797752112000000000 |
+| 355555557727933304855330495787779999999 | 0 |
+
+## Results and how each one is supported
+
+| Statement | Support |
+|---|---|
+| There is a run of five terms, and a run of six terms | proof by evaluation, **Lean** |
+| For five and for six terms, there are infinitely many runs, with arbitrarily large starts, and with arbitrarily large steps | proof, **Lean** |
+| In a run of five terms or more, `p` is a multiple of 10, so the last digit is constant | proof, **Lean** |
+| A run has at most 72 terms (so there are no arbitrarily long runs) | proof with a finite check, **Lean** |
+| Least starts for lengths 2, 3, 4, 5: 28, 262713, 4832865179, 677492519734578 | exhaustive computation, two separate programs; not in Lean |
+| 24 starts of length four below 10^10, 411 below 10^11; 20 starts of length five below 10^15 | exhaustive computation; not in Lean |
+| The least start of a run of six terms has between 21 and 39 digits: there is no core of length six for `t` up to 18, and the six cores with `t = 19` (three steps) give no start shorter than the example | exhaustive computation, each length of `s` with one program (`cores.cpp` up to 16 digits, `cores_exact.cpp` from 17 to 19); not in Lean |
+
+**Open:** is there a run of seven terms? What is the maximal length (it lies between 6 and 72)? What is the least start of a run of six terms?
+
+To our knowledge no run of five or of six terms had been published before. See [PRIOR_WORK.md](PRIOR_WORK.md) for what was searched and what could not be. The work has not been peer reviewed.
+
+## Contents
+
+- [`note/digit-product-runs.pdf`](note/digit-product-runs.pdf): the note, with all proofs (5 pages).
+- `Challenge.lean`: the statements, with definitions, to be read on their own. `Solution.lean`, `DigitProduct.lean`: the proofs. Core Lean only, no Mathlib.
+- `code/`: search and checking programs. `data/`: their output.
+- [JOURNAL.md](JOURNAL.md): dated history of the results.
+
+## Reproduce
+
+```sh
+lake build                      # Lean 4.36.0, about 30 s
+lake comparator                 # compares Solution with Challenge, checks the axioms (needs bubblewrap)
+
+cd code
+python3 verify.py               # checks every number quoted here, about 1 min
+python3 verify_six_terms.py     # the run of six terms, with a minimal self-contained script
+python3 bound72.py              # the finite checks behind the bound 72, 1 s
+g++ -O3 -march=native -o cores cores.cpp
+./cores 5 9                     # the core of the five-term run, under 1 s
+g++ -O3 -march=native -o minimum_check minimum_check.cpp
+./minimum_check 5 15            # the minimum for five terms, exhaustive (split with "part nb")
+g++ -O3 -march=native -o cores_exact cores_exact.cpp
+echo 1594922521797752112 > step
+./cores_exact 6 19 0 1 step     # the core of the six-term run, under 1 min (the full search at 19 digits takes hours)
+```
+
+The full five-term minimum takes about half an hour of CPU time in total, and the search for cores of length six with `cores_exact` about 40 minutes for `t = 17` and longer for `t = 18`.
+
+## How the Lean proof goes
+
+The runs of five and six terms are evaluated by the kernel. The infinite families come from two rules on decimal blocks: writing ones in front, and writing `25` in front and `1` behind (the second rule is due to Sehoon Kim). For the bound, write `p = 10^k s` with `s` not divisible by ten and drop the last `k` digits, which are constant. The remaining numbers form a progression of step `s` without any zero digit, and with a constant digit product. According to whether 25 or 125 divides `s`, the kernel checks that one of the last four digits vanishes within 73 terms; the few numbers too short for this are checked directly. The axioms used are `propext`, `Classical.choice` and `Quot.sound`.
+
+## Contributions and use of AI
+
+**Valentin Strach** (Progresser en maths) chose and directed the work, asked for the infinite family and for a proof of minimality, confirmed the four-term minimum, the count 24 and the digit products of the five-term run with separately written programs, and made a separate bibliographic search. He is responsible for this repository.
+
+**Claude Opus 5.6** (Anthropic), working as an agent under his direction, designed and wrote the search programs, found the runs of five and six terms, and wrote the proofs, the Lean code and the texts.
+
+Earlier work this builds on: Bernard Schott, David A. Corneth, Amiram Eldar and Michel Marcus (OEIS A327750, A340907); Sehoon Kim, [digit-product-chains](https://github.com/sehoon-prolly/digit-product-chains) (runs of four terms, the rule for growing steps, Lean proof).
+
+An article in French for a general audience: <https://progresser-en-maths.com/produit-des-chiffres/>.
+
+## Licence
+
+Apache-2.0 for the whole repository (see [LICENSE](LICENSE)). To cite, see [CITATION.cff](CITATION.cff).

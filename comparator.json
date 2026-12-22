@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DigitProduct.P_zero",
+    "DigitProduct.P_step",
+    "DigitProduct.five_terms",
+    "DigitProduct.infinitely_many_five",
+    "DigitProduct.unbounded_steps_five",
+    "DigitProduct.six_terms",
+    "DigitProduct.infinitely_many_six",
+    "DigitProduct.unbounded_steps_six",
+    "DigitProduct.Run.ten_dvd",
+    "DigitProduct.Run.length_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

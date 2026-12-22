@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Runs of integers with a constant digit product: six terms, and at most 72"
+type: software
+authors:
+  - family-names: Strach
+    given-names: Valentin
+    affiliation: Progresser en maths
+date-released: 2026-12-22
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/ValentinStrach/digit-product-runs"
+url: "https://progresser-en-maths.com/produit-des-chiffres/"
+abstract: >-
+  Least starts of runs of two to five successive terms with the same nonzero digit product under
+  n -> n + P(n), infinite families of runs of five and of six terms, a proof that a run has at most 72 terms,
+  and a Lean 4 formalisation. Produced with Claude Opus 5.6 (Anthropic) under the author's direction.

@@ -1,0 +1,9 @@
+.lake/
+__pycache__/
+code/cores
+code/minimum_check
+code/direct_scan
+*.aux
+*.log
+*.out
+!data/*.log

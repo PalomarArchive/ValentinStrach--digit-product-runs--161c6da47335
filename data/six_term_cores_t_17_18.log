@@ -1,0 +1,10 @@
+L=6 t=17 part 0/4 steps=1734 max_low=10156084 high=2876717412 cores=0 done
+L=6 t=17 part 1/4 steps=1734 max_low=6161899 high=2814506926 cores=0 done
+L=6 t=17 part 2/4 steps=1734 max_low=10304373 high=2612664118 cores=0 done
+L=6 t=17 part 3/4 steps=1734 max_low=9321379 high=2790857801 cores=0 done
+L=6 t=18 part 0/4 steps=1944 max_low=44127095 high=2915396985 cores=0 done
+L=6 t=18 part 1/4 steps=1944 max_low=74619397 high=3038597917 cores=0 done
+L=6 t=18 part 2/4 steps=1944 max_low=54356394 high=2995354597 cores=0 done
+L=6 t=18 part 3/4 steps=1944 max_low=47127592 high=2808707039 cores=1 done
+The match counted for t=18 (s = 433963552276703232, B = 6427325725368432963) is not a core: six terms B + js do share the
+digit product Q = 395045683200, but v3(Q) = 9 exceeds v3(s) = 7. The filter now in cores_exact.cpp discards it.

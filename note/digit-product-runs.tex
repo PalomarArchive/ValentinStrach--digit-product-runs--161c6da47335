@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,geometry}
+\geometry{margin=2.6cm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{question}{Question}
+\title{Runs of integers with a constant digit product:\\ six terms, and at most 72}
+\author{Valentin Strach\\ \small Progresser en maths, \url{https://progresser-en-maths.com}}
+\date{22 December 2026}
+\hypersetup{pdftitle={Runs of integers with a constant digit product: six terms, and at most 72},pdfauthor={Valentin Strach}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P(n)$ be the product of the decimal digits of $n$, and iterate $n\mapsto n+P(n)$. OEIS sequences A327750 and A340907 list the starts of two and of three successive terms with the same nonzero digit product, and B.~Schott asked in 2021 whether longer runs exist. We show by exhaustive computation that the least starts of runs of length $2,3,4,5$ are $28$, $262713$, $4832865179$ and $677492519734578$. We exhibit a run of length six, whose terms have $39$ digits. We prove that there are runs of length five and of length six with arbitrarily large start and with arbitrarily large step, that the digit product of any run of length at least five is a multiple of ten, and that no run has more than $72$ terms. These statements, except for the minimality of the starts, are formalised in Lean~4. The least start of a run of length six has between $21$ and $39$ digits. To our knowledge no run of length five or six had been published before; we do not know whether a run of length seven exists.
+\end{abstract}
+
+\section{Definitions}
+A \emph{run of length $L$} is a sequence $n,\,n+p,\,\dots,\,n+(L-1)p$ of positive integers with $p>0$ and $P(n+ip)=p$ for $0\le i<L$. Equivalently, $L$ successive terms of the iteration $n\mapsto n+P(n)$ have the same nonzero digit product. We do not require runs to be maximal. In particular no term of a run has a zero digit.
+
+If $n$ has $r+1$ digits and leading digit $d$, then $P(n)\le d\cdot 9^r\le d\cdot10^r\le n$. Hence $p\le n$ in every run.
+
+\section{Runs of length five}
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+term & digit product\\ \midrule
+677492519734578 & 22404211200\\
+677514923945778 & 22404211200\\
+677537328156978 & 22404211200\\
+677559732368178 & 22404211200\\
+677582136579378 & 22404211200\\ \midrule
+677604540790578 & 0\\ \bottomrule
+\end{tabular}
+\end{center}
+Here $22404211200=2^9\cdot3^6\cdot5^2\cdot7^4$ is also the difference between successive terms.
+
+\begin{proposition}\label{inf}
+There are runs of length five with arbitrarily large start and the same step $22404211200$, and there are runs of length five with arbitrarily large step.
+\end{proposition}
+\begin{proof}
+All five terms above have $w=15$ digits. Writing the same block of ones before each of them changes neither the digit products nor the differences. For the second claim, let $n,\dots,n+4p$ be a run whose terms all have $w$ digits, and set $T(x)=10(25\cdot10^w+x)+1$. Then $P(T(x))=2\cdot5\cdot P(x)=10p$ for each term $x$, and $T(x+p)=T(x)+10p$. So $T(n)$ starts a run of length five with step $10p$, whose terms all have $w+3$ digits, and we can repeat. The rule $T$ was used by S.~Kim~\cite{kim} for runs of length four.
+\end{proof}
+
+\section{Two constraints}
+\begin{lemma}\label{even}
+In a run of length at least two, $p$ is even.
+\end{lemma}
+\begin{proof}
+If $p$ is odd, all digits of $n$ are odd, so $n$ is odd and $n+p$ is even. Its last digit is even, so $p=P(n+p)$ is even, a contradiction.
+\end{proof}
+\begin{lemma}\label{ten}
+In a run of length at least five, $10\mid p$. In particular all terms have the same last digit.
+\end{lemma}
+\begin{proof}
+Let $r=p\bmod10$, which is even, and suppose $r\neq0$. For $0\le i\le4$ the last digits of $n+ip$ have the same parity, and they are distinct since $ir\equiv jr\pmod{10}$ implies $i\equiv j\pmod5$. If they are even, one of them is $0$ and $p=0$. If they are odd, one of them is $5$, so $5\mid p$ and $10\mid p$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{max}
+No run has more than $72$ terms.
+\end{theorem}
+\begin{proof}
+Write $p=10^ks$ with $10\nmid s$ and let $N_i=\lfloor(n+ip)/10^k\rfloor=N_0+is$. Adding multiples of $10^k$ does not change the last $k$ digits, so $P(N_i)$ does not depend on $i$; also no $N_i$ has a zero digit, and $N_0\ge s$ because $n\ge p$.
+
+Suppose first that $N_0$ has enough digits for the count below ($N_0\ge10$, $10$, $10$, $100$, $1000$ respectively; $N_0\ge1$ is enough in the first case). Whether the last $m$ digits of $N_i$ contain a zero depends only on $N_0$ and $s$ modulo $10^m$. A finite check over all residues bounds the number of successive terms without zero:
+\begin{center}
+\begin{tabular}{lcr}
+\toprule
+$s$ & digits used & at most\\ \midrule
+$\gcd(s,10)=1$ & 1 & 9\\
+$2\mid s$, $5\nmid s$ & 2 & 45\\
+$v_5(s)=1$ & 2 & 18\\
+$v_5(s)=2$ & 3 & 36\\
+$v_5(s)\ge3$ & 4 & 72\\ \bottomrule
+\end{tabular}
+\end{center}
+If $N_0$ is too short, then $s\le N_0<1000$, and a direct check of these pairs shows that $P(N_0),P(N_0+s),P(N_0+2s),P(N_0+3s)$ are never equal and nonzero, so $L\le3$.
+\end{proof}
+The value $72$ is attained by $1111+125i$, $0\le i\le71$, as far as avoiding zeros is concerned. These numbers do not have a constant digit product, and we expect the true maximum to be much smaller.
+
+\section{Cores and exhaustive search}
+\begin{theorem}\label{core}
+Let $n$ start a run of length $L$ with product $p=10^ks$, $10\nmid s$, and let $t$ be the number of digits of $s$. The last $k$ digits of $n$ and all its digits above position $k+t+1$ are common to the $L$ terms. Let $B_i$ be the number formed by the digits of $n+ip$ in positions $k+1,\dots,k+t+1$ (fewer if the term is shorter), and $Q=P(B_0)$. Then $B_i=B_0+is$ and $P(B_i)=Q$ for $0\le i<L$, and $Q\mid10^ks$. In particular $v_3(Q)\le v_3(s)$, $v_7(Q)\le v_7(s)$, and $s$ has no prime factor larger than $7$.
+\end{theorem}
+\begin{proof}
+With $N_i$ as above and $s<10^t$, the number $\lfloor N_i/10^t\rfloor$ grows by at most $1$ from one term to the next. A change above position $t+1$ would require the digit in that position to pass from $9$ to $0$ with a nonzero digit above it, so $N_{i+1}$ would have a zero digit. This is impossible, and the first claims follow. The product of the digits of $n+ip$ is $P(B_i)$ times the product of the common digits, so $P(B_i)$ is constant and divides $p$.
+\end{proof}
+Conversely, all runs above a core $(B_0,s)$ are obtained by choosing $k$ and the common digits so that their product is $10^ks/Q$. It is thus enough to enumerate $7$-smooth $s$ with $10\nmid s$ and, for each of them, the $B_0<10^{t+1}$ with the required property. We do this by a meet-in-the-middle search on the digits of $B_0$ (\texttt{code/cores.cpp}).
+
+\paragraph{Length four.} There are exactly $24$ starts below $10^{10}$ ($18$ with product $2903040$ and $6$ with product $91854000$) and $411$ below $10^{11}$; the least is $4832865179$. They were found by a direct scan and again by both programs below.
+
+\paragraph{Length five.} There is no core for $t\le8$ and exactly one for $t=9$, namely $s=224042112$, $B_0=4925197345$, $Q=1360800$. For $t=10,\dots,14$ there are $4$, $1$, $784$, $29$ and $203$ cores. A start with at most $15$ digits has $p\le9^{15}<10^{15}$ and $10\mid p$ by Lemma~\ref{ten}, so $t\le14$. Completing the cores gives the least start $677492519734578$.
+
+A second program (\texttt{code/minimum\_check.cpp}) uses neither Lemma~\ref{ten} nor Theorem~\ref{core}. For each $7$-smooth $p\le9^{15}$ it finds all $n<10^{15}$ that start a run of length five, with exact exponent vectors and no hashing. It returns exactly $20$ starts, all with product $22404211200$, and the same minimum.
+
+\paragraph{Length six.} All cores of length five with $t\le14$ have length exactly five, and there is no core of length six for $15\le t\le18$. For $t=19$ there are exactly six cores, for three steps. The one giving the shortest start has the step $s=1594922521797752112=2^4\cdot3^{25}\cdot7^6$ with
+\[B_0=18363769724543983115,\qquad Q=592568524800=2^{13}\cdot3^{10}\cdot5^2\cdot7^2 .\]
+Taking $k=9$, the common digits $3555555577$ on the left and $779999999$ on the right have product $10^9s/Q$. This gives the run of length six
+\begin{center}\small
+\begin{tabular}{r}
+\toprule
+355555557718363769724543983115779999999\\
+355555557719958692246341735227779999999\\
+355555557721553614768139487339779999999\\
+355555557723148537289937239451779999999\\
+355555557724743459811734991563779999999\\
+355555557726338382333532743675779999999\\
+\bottomrule
+\end{tabular}
+\end{center}
+with digit product and step $p=1594922521797752112\cdot10^9$. The next number, $n+6p$, has a zero digit. All six terms have $39$ digits, so the two constructions of Proposition~\ref{inf} apply: there are runs of length six with arbitrarily large start, and with arbitrarily large step.
+
+For each core we take the least start: the fewest common digits, then the smallest ones on the left. The other cores with $t=19$ give starts of $50$ and $51$ digits (\texttt{data/six\_term\_cores\_t\_19.log}). As $10\mid p$ and there is no core of length six for $t\le18$, every run of length six has $t\ge19$. If $t\ge20$, then $n\ge p\ge10^{20}$. Hence the least start has at least $21$ and at most $39$ digits. Each value of $t$ was searched by one program only: \texttt{cores.cpp} up to $t=16$, \texttt{cores\_exact.cpp} from $t=17$ on.
+
+\section{Formalisation}
+The repository \cite{repo} contains a Lean~4 development in core Lean, without Mathlib. It proves the existence of the runs of length four, five and six given above, Proposition~\ref{inf} and its analogue for length six, Lemmas~\ref{even} and~\ref{ten} and Theorem~\ref{max}. The finite checks of Theorem~\ref{max} are evaluated by the kernel; the axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The minimality of the starts, the counts and the lower bound on starts of length six are computations and are \emph{not} formalised.
+
+\section{Earlier work}
+The two-term case appears in the 2003 Moscow Mathematical Olympiad and in OEIS A327750. The three-term run $262713$, $263217$, $263721$ was posted by a reader of M.~Penszko's column in 2011 \cite{penszko}. Schott introduced A340907 in January 2021 and asked for longer runs; its history records searches up to $4\cdot10^9$ without a fourth term \cite{oeis}. Kim \cite{kim} gave in December 2026 a run of length four starting at $9841111165832171$, with a Lean proof, without claims on least starts or maximal length. Our searches of the OEIS, the Palomar registry, public code and the web found no run of length five or six; this does not establish priority, and we would be grateful for references.
+
+\section{Questions}
+\begin{question}Is there a run of length seven?\end{question}
+\begin{question}What is the least start of a run of length six?\end{question}
+\begin{question}What is the maximal length of a run?\end{question}
+\begin{question}Can $72$ be lowered by using that the digit product is constant, and not only nonzero?\end{question}
+
+\section*{Contributions and use of AI}
+Valentin Strach directed the work and set its priorities, asked for the proof of infinity and for the minimality checks, and independently confirmed with separately written programs the least start and the count $24$ for length four and the digit products of the run of length five; he also carried out a separate bibliographic search. The search methods, the programs, the proofs, the Lean code and the text of this note were produced by Claude Opus~5.6 (Anthropic) under his direction. The note has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{kim} S.~Kim, \emph{Decimal digit-product chains with unbounded steps}, 2026, \url{https://github.com/sehoon-prolly/digit-product-chains}, Palomar registry PALOMAR-2026-12-22-000063.
+\bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, A327750 and A340907 (B.~Schott; terms and questions by D.~A.~Corneth, remarks by A.~Eldar and M.~Marcus), \url{https://oeis.org/A340907}.
+\bibitem{penszko} M.~Penszko, \emph{Pary flirtuj\k{a}ce}, 2011, comment by ``Jazz'', 4 September 2011, \url{https://blog.polityka.pl/penszko/2011/09/03/pary-flirtujace/}.
+\bibitem{repo} \emph{digit-product-runs}, programs, data and Lean code for this note, \url{https://github.com/ValentinStrach/digit-product-runs}.
+\end{thebibliography}
+\end{document}
