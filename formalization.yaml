@@ -44,10 +44,16 @@ sources:
     id: "https://github.com/sehoon-prolly/digit-product-chains"
     authors: ["Sehoon Kim"]
     type: other
-    relationship: background
+    relationship: adapts
     note: >-
-      Four-term runs, and the rule (write 25 in front and 1 behind) that we reuse to obtain
-      five-term runs with unbounded steps.
+      Two distinct contributions of this work are relevant here. First, a precedent: runs of four
+      terms, with arbitrarily large steps, which the present results extend to five, six and seven
+      terms. Second, a construction that we reuse: writing 25 in front of every term and 1 behind
+      it turns a run into a run of the same length with ten times the step. This rule is due to
+      Sehoon Kim. Applied repeatedly to our own runs, it gives unbounded_steps_five,
+      unbounded_steps_six and unbounded_steps_seven. The existence of these runs, the infinite
+      families with a fixed step (ones written in front), the divisibility by ten and the bound 72
+      do not use it.
     author_endorsement: not-contacted
 
 related_formalizations:
@@ -57,7 +63,8 @@ related_formalizations:
       Palomar PALOMAR-2026-12-22-000063: four-term runs and three-term questions. The present Lean
       code was written separately and shares no source with it. The results here (five, six and seven terms,
       a bound on the length) are not in that work; our theorems unbounded_steps_five,
-      unbounded_steps_six and unbounded_steps_seven apply its growth rule to our runs.
+      unbounded_steps_six and unbounded_steps_seven apply its growth rule to our runs, with proofs
+      written separately.
 
 status:
   scope: >-
