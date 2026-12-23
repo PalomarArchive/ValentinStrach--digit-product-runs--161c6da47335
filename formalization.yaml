@@ -62,7 +62,7 @@ status:
   scope: >-
     Existence of runs of five and of six terms, two infinite families for each, divisibility by ten, and the bound 72, in
     base ten. Not formalised: that 677492519734578 is the least five-term start, the counts of
-    starts, and the statement that a six-term start has at least 21 digits. These come from
+    starts, and the statement that a six-term start has at least 28 digits. These come from
     exhaustive computations in C++ (folder code). Existence of a seven-term run is open.
   sorry_count: 0
   sorry_in_definitions: 0

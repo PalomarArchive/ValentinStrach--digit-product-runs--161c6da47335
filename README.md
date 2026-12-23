@@ -33,7 +33,7 @@ Two-term and three-term runs are OEIS [A327750](https://oeis.org/A327750) and [A
 | A run has at most 72 terms (so there are no arbitrarily long runs) | proof with a finite check, **Lean** |
 | Least starts for lengths 2, 3, 4, 5: 28, 262713, 4832865179, 677492519734578 | exhaustive computation, two separate programs; not in Lean |
 | 24 starts of length four below 10^10, 411 below 10^11; 20 starts of length five below 10^15 | exhaustive computation; not in Lean |
-| The least start of a run of six terms has between 21 and 39 digits: there is no core of length six for `t` up to 18, and the six cores with `t = 19` (three steps) give no start shorter than the example | exhaustive computation, each length of `s` with one program (`cores.cpp` up to 16 digits, `cores_exact.cpp` from 17 to 19); not in Lean |
+| The least start of a run of six terms has between 28 and 39 digits: there is no core of length six for `t` up to 18, the six cores with `t = 19` (three steps) give no start shorter than the example, and no start has at most 27 digits when `t` is 20 to 26 | exhaustive computation (`cores.cpp` up to 16 digits, `cores_exact.cpp` from 17 to 19; for 20 to 26, two separately written programs: `code/codex_bound/` and `code/six_term_bound.cpp`); not in Lean |
 
 **Open:** is there a run of seven terms? What is the maximal length (it lies between 6 and 72)? What is the least start of a run of six terms?
 
@@ -75,7 +75,9 @@ The runs of five and six terms are evaluated by the kernel. The infinite familie
 
 **Valentin Strach** (Progresser en maths) chose and directed the work, asked for the infinite family and for a proof of minimality, confirmed the four-term minimum, the count 24 and the digit products of the five-term run with separately written programs, and made a separate bibliographic search. He is responsible for this repository.
 
-**Claude Opus 5.6** (Anthropic), working as an agent under his direction, designed and wrote the search programs, found the runs of five and six terms, and wrote the proofs, the Lean code and the texts.
+**Claude Opus 5.6** (Anthropic), working as an agent under his direction, designed and wrote the search programs, found the runs of five and six terms, and wrote the proofs, the Lean code and the texts. It wrote `code/six_term_bound.cpp`, the second check of the 28-digit bound.
+
+**Codex** (OpenAI), working as an agent for Valentin Strach, reproduced the six products and the six cores with `t = 19` with its own programs, and first proved by computation that no six-term start has at most 27 digits (`code/codex_bound/`).
 
 Earlier work this builds on: Bernard Schott, David A. Corneth, Amiram Eldar and Michel Marcus (OEIS A327750, A340907); Sehoon Kim, [digit-product-chains](https://github.com/sehoon-prolly/digit-product-chains) (runs of four terms, the rule for growing steps, Lean proof).
 

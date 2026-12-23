@@ -20,3 +20,5 @@ Times are UTC, 22 December 2026. The commit dates of this repository are later t
 | 20:54 | A second step at `t = 19`: s = 1594922521797752112, B = 18363769724543983115, Q = 592568524800, completed with k = 9 to n = 355555557718363769724543983115779999999 (39 digits), p = 1594922521797752112000000000 |
 | 20:57 | Lean: existence of the run of six terms, infinity, unbounded steps |
 | 22:12 | Search at `t = 19` complete (`data/six_term_cores_t_19.log`): six cores, three steps; none gives a start shorter than 39 digits. The least six-term start has between 21 and 39 digits |
+| 23 Dec, 00:53 | Codex (OpenAI, for Valentin Strach) hands over a computation excluding every six-term start of at most 27 digits (`code/codex_bound/`) |
+| 23 Dec, 01:25 | A separately written program (`code/six_term_bound.cpp`, Claude) confirms it (`data/six_term_bound/`). The least six-term start has between 28 and 39 digits |

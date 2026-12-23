@@ -1,0 +1,15 @@
+# ./six_term_bound 6 t 27   (Claude, 23 December 2026, 4 threads; NODES=3000000 unless stated)
+L=6 t=26 D=27 steps=4034 excluded=4034 enumerated=0 unresolved=0 cores=0
+L=6 t=25 D=27 steps=3730 excluded=3730 enumerated=0 unresolved=0 cores=0
+L=6 t=24 D=27 steps=3443 excluded=3443 enumerated=0 unresolved=0 cores=0
+L=6 t=23 D=27 steps=3162 excluded=3162 enumerated=0 unresolved=0 cores=0
+L=6 t=22 D=27 steps=2893 excluded=2893 enumerated=0 unresolved=0 cores=0
+L=6 t=21 D=27 steps=2637 excluded=2634 enumerated=3 unresolved=0 cores=0 nodes=116538
+L=6 t=20 D=27 steps=2396 excluded=2303 enumerated=79 unresolved=14 cores=0 nodes=60614640
+# the 14 unresolved steps of t=20, rerun with NODES=4000000000:
+# 10152996499793903616 14614225698995306496 18496129400290934784 21138433600332496896 16105473219300950016
+# 10569216800166248448 31707650400498745344 11890368900187029504 13376665012710408192 20064997519065612288
+# 10032498759532806144 40129995038131224576 15048748139299209216 14511292848609951744
+L=6 t=20 D=27 steps=14 excluded=0 enumerated=14 unresolved=0 cores=0 nodes=1613377431
+# positive controls
+L=5 t=9 D=15 -> core 5 9 224042112 4925197345 1360800 found; with D=14 not found (least five-term start has 15 digits)

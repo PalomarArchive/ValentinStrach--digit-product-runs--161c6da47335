@@ -1,0 +1,3 @@
+# Six terms: no start with at most 27 digits (Codex)
+
+Programs and logs written by Codex (OpenAI), working as an agent for Valentin Strach, on 22-23 December 2026, copied unchanged. `reduce.cpp` removes almost every step s with 20 to 26 digits by integer weight inequalities on the exponents of 2, 3, 5, 7 (graph of carries, dynamic programming, edge pruning); 34 of 22,295 steps remain (`all27`, `alllog27`). `fast.cpp` enumerates them completely (`logrest27`, `rest27`: no core). `reproduce.sh` rebuilds everything; `verify.py` and `validate.py` check the witness and the logs. The same bound was checked again with a separately written program, `../six_term_bound.cpp` (Claude), see `../../data/six_term_bound/`.
