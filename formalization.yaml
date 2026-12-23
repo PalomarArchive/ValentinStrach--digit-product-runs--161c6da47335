@@ -1,13 +1,14 @@
 version: "v0.4"
 project:
-  name: "Runs of integers with a constant digit product: six terms, and at most 72"
+  name: "Runs of integers with a constant digit product: seven terms, and at most 72"
   description: >-
     Let P(n) be the product of the decimal digits of a positive integer n, and iterate
     n ↦ n + P(n). A run of length L consists of L successive terms with the same positive digit
     product p, that is, of a progression n, n + p, ..., n + (L-1)p whose terms all have digit
-    product p. We prove that runs of five terms (starting at 677492519734578)
-    and of six terms (starting at 355555557718363769724543983115779999999) exist, that there
-    are runs of both lengths with arbitrarily large start and with arbitrarily large step, that the
+    product p. We prove that runs of five terms (starting at 677492519734578),
+    of six terms (starting at 355555557718363769724543983115779999999) and of seven terms
+    (starting at 2677888888882692839931678715536226581992467999) exist, that there
+    are runs of each of these lengths with arbitrarily large start and with arbitrarily large step, that the
     digit product of a run of at least five terms is a multiple of ten, and that no run has more
     than 72 terms. The question of runs longer than three terms was asked in OEIS A340907.
   authors: ["Valentin Strach"]
@@ -19,12 +20,12 @@ classification:
   msc2020: ["11A63", "11B83"]
 
 sources:
-  - title: "Runs of integers with a constant digit product: six terms, and at most 72"
+  - title: "Runs of integers with a constant digit product: seven terms, and at most 72"
     type: original-proof
     relationship: other
     location: "note/digit-product-runs.pdf in this repository"
     note: >-
-      The runs of five and six terms, the bound of 72 and the divisibility by ten were obtained in this
+      The runs of five, six and seven terms, the bound of 72 and the divisibility by ten were obtained in this
       project and are first presented here, to our knowledge. PRIOR_WORK.md states what was
       searched and the limits of that search; priority is not claimed.
   - title: "OEIS A340907"
@@ -54,16 +55,17 @@ related_formalizations:
     relationship: independent
     note: >-
       Palomar PALOMAR-2026-12-22-000063: four-term runs and three-term questions. The present Lean
-      code was written separately and shares no source with it. The results here (five and six terms, a
-      bound on the length) are not in that work; our theorems unbounded_steps_five and
-      unbounded_steps_six apply its growth rule to our runs.
+      code was written separately and shares no source with it. The results here (five, six and seven terms,
+      a bound on the length) are not in that work; our theorems unbounded_steps_five,
+      unbounded_steps_six and unbounded_steps_seven apply its growth rule to our runs.
 
 status:
   scope: >-
-    Existence of runs of five and of six terms, two infinite families for each, divisibility by ten, and the bound 72, in
+    Existence of runs of five, six and seven terms, two infinite families for each, divisibility by ten, and the bound 72, in
     base ten. Not formalised: that 677492519734578 is the least five-term start, the counts of
     starts, and the statement that a six-term start has at least 28 digits. These come from
-    exhaustive computations in C++ (folder code). Existence of a seven-term run is open.
+    exhaustive computations in C++ (folder code). The search for seven terms was not
+    exhaustive: the least seven-term start is unknown. Existence of an eight-term run is open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -74,15 +76,17 @@ automation:
       models: ["Claude Opus 5.6"]
       framework: "Claude Code"
       tool_setup: >-
-        The agent designed and ran the C++ and Python searches, found the runs of five and six terms, and wrote
-        the informal proofs, the Lean statements and proofs, and the documentation.
+        The agent designed and ran the C++ and Python searches, found the runs of five, six and seven
+        terms, and wrote the informal proofs, the Lean statements and proofs, and the documentation. The
+        seven-term search is a parallel version of a meet-in-the-middle search by Codex (OpenAI), which
+        also first excluded six-term starts of at most 27 digits.
       prompting_notes: >-
         The maintainer chose the topic, directed the work, and asked for the infinite family, the
         minimality checks and the formalisation.
   notes: >-
     The maintainer confirmed the numerical results for four and five terms with separately written
     programs. The infinite families and the bound are proved in Lean without using the output of
-    the search programs, apart from the explicit runs of five and six terms, which the kernel evaluates.
+    the search programs, apart from the explicit runs of five, six and seven terms, which the kernel evaluates.
 
 fidelity:
   divergences: >-
@@ -119,6 +123,18 @@ alignment:
       status: proved
     - source: "Note, section 4: runs of six terms with unbounded steps"
       lean: DigitProduct.unbounded_steps_six
+      module: Solution
+      status: proved
+    - source: "Note, section 4: run of seven terms"
+      lean: DigitProduct.seven_terms
+      module: Solution
+      status: proved
+    - source: "Note, section 4: infinitely many runs of seven terms"
+      lean: DigitProduct.infinitely_many_seven
+      module: Solution
+      status: proved
+    - source: "Note, section 4: runs of seven terms with unbounded steps"
+      lean: DigitProduct.unbounded_steps_seven
       module: Solution
       status: proved
     - source: "Note, Lemma 3"
