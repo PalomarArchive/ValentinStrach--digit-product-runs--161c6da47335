@@ -23,12 +23,14 @@ This file states facts about longer runs:
 * `unbounded_steps_five`: there are runs of five terms with arbitrarily large step, by a rule due
   to Sehoon Kim;
 * `six_terms`, `infinitely_many_six`, `unbounded_steps_six`: the same three facts for six terms;
+* `seven_terms`, `infinitely_many_seven`, `unbounded_steps_seven`: the same three facts for seven
+  terms;
 * `Run.ten_dvd`: in a run of five terms or more, the digit product is a multiple of ten, so all
   the terms end with the same digit;
 * `Run.length_le`: a run has at most 72 terms.
 
 The theorems `P_zero` and `P_step` are only there to pin down the definition of `P`.
-Whether a run of seven terms exists is not settled here.
+Whether a run of eight terms exists is not settled here.
 -/
 
 @[expose] public section
@@ -83,6 +85,21 @@ theorem infinitely_many_six :
 
 /-- **The steps of runs of six terms are unbounded.** -/
 theorem unbounded_steps_six : ∀ N, ∃ n p, N < p ∧ Run 6 n p := by sorry
+
+/-- **A run of seven terms.** The integers
+`2888888888889451723262541237693685632739895599999 + i * 73622030195060260751980206489600000`,
+for `i = 0, …, 6`, all have digit product `73622030195060260751980206489600000`, that is
+`2^53 * 3^27 * 5^5 * 7^3`. -/
+theorem seven_terms : Run 7 2888888888889451723262541237693685632739895599999
+    73622030195060260751980206489600000 := by sorry
+
+/-- **There are infinitely many runs of seven terms**: beyond any bound `N`, some `n` starts a
+run of seven terms (with the same digit product as above). -/
+theorem infinitely_many_seven :
+    ∀ N, ∃ n, N < n ∧ Run 7 n 73622030195060260751980206489600000 := by sorry
+
+/-- **The steps of runs of seven terms are unbounded.** -/
+theorem unbounded_steps_seven : ∀ N, ∃ n p, N < p ∧ Run 7 n p := by sorry
 
 /-- **In a run of at least five terms, the digit product is a multiple of ten.** -/
 theorem Run.ten_dvd {L n p : Nat} (h : Run L n p) (hL : 5 ≤ L) : p % 10 = 0 := by sorry

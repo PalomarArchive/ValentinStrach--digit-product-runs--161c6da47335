@@ -25,3 +25,6 @@ Times are UTC, 22 December 2026. The commit dates of this repository are later t
 | 22 Dec, 23:11 | Submitted to the Palomar registry by Valentin Strach (commit ed7bcdb) |
 | 23 Dec, 01:34 | Problem "seven terms" submitted to Left to Solve by Valentin Strach (reference P-0127, under review) |
 | 23 Dec, 01:39 | Release v1.0.0 by Valentin Strach, archived on Zenodo: DOI 10.5281/zenodo.25548799 (all versions 10.5281/zenodo.25548798) |
+| 23 Dec, 02:39 | **First run of seven terms**, on Valentin Strach's computer, with `code/seven_term_cores.cpp`: core s = 736220301950602607519802064896 (t = 30), B = 4517232627412376936856325398955, Q = 8063672485478400000, completed to n = 2888888888889451723262741237693685632539895599999 (49 digits), p = 73622030195060260751980206489600000 |
+| 23 Dec, 02:55 | Checked by a second, separately written script; Lean: existence, infinity and unbounded steps for seven terms (`seven_terms`, `infinitely_many_seven`, `unbounded_steps_seven`), accepted by the comparator |
+| 23 Dec, 03:05 | A second core for the same step, B = 4517232625412376936856327398955 (two digits exchanged), gives a smaller start n = 2888888888889451723262541237693685632739895599999 (49 digits); it replaces the first one in the statements |

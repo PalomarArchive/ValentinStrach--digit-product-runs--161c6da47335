@@ -10,6 +10,9 @@
     "DigitProduct.six_terms",
     "DigitProduct.infinitely_many_six",
     "DigitProduct.unbounded_steps_six",
+    "DigitProduct.seven_terms",
+    "DigitProduct.infinitely_many_seven",
+    "DigitProduct.unbounded_steps_seven",
     "DigitProduct.Run.ten_dvd",
     "DigitProduct.Run.length_le"
   ],

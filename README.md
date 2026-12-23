@@ -6,7 +6,7 @@ Archived on Zenodo: version 1.0.0, DOI [10.5281/zenodo.25548799](https://doi.org
 
 Let `P(n)` be the product of the decimal digits of `n`, and iterate `n -> n + P(n)`. A **run of length L** is a sequence of `L` successive terms with the same nonzero digit product `p`; it is then an arithmetic progression `n, n + p, ..., n + (L-1)p`.
 
-Two-term and three-term runs are OEIS [A327750](https://oeis.org/A327750) and [A340907](https://oeis.org/A340907). In A340907 (2021) Bernard Schott asked whether longer runs exist. This repository contains runs of five and of six terms, the least starts for lengths 2 to 5, a proof that no run has more than 72 terms, and a Lean 4 formalisation.
+Two-term and three-term runs are OEIS [A327750](https://oeis.org/A327750) and [A340907](https://oeis.org/A340907). In A340907 (2021) Bernard Schott asked whether longer runs exist. This repository contains runs of five, six and seven terms, the least starts for lengths 2 to 5, a proof that no run has more than 72 terms, and a Lean 4 formalisation.
 
 | term | digit product |
 |---:|---:|
@@ -27,21 +27,33 @@ Two-term and three-term runs are OEIS [A327750](https://oeis.org/A327750) and [A
 | 355555557726338382333532743675779999999 | 1594922521797752112000000000 |
 | 355555557727933304855330495787779999999 | 0 |
 
+| term | digit product |
+|---:|---:|
+| 2888888888889451723262541237693685632739895599999 | 73622030195060260751980206489600000 |
+| 2888888888889525345292736297954437612946385199999 | 73622030195060260751980206489600000 |
+| 2888888888889598967322931358215189593152874799999 | 73622030195060260751980206489600000 |
+| 2888888888889672589353126418475941573359364399999 | 73622030195060260751980206489600000 |
+| 2888888888889746211383321478736693553565853999999 | 73622030195060260751980206489600000 |
+| 2888888888889819833413516538997445533772343599999 | 73622030195060260751980206489600000 |
+| 2888888888889893455443711599258197513978833199999 | 73622030195060260751980206489600000 |
+| 2888888888889967077473906659518949494185322799999 | 0 |
+
 ## Results and how each one is supported
 
 | Statement | Support |
 |---|---|
-| There is a run of five terms, and a run of six terms | proof by evaluation, **Lean** |
-| For five and for six terms, there are infinitely many runs, with arbitrarily large starts, and with arbitrarily large steps | proof, **Lean** |
+| There is a run of five terms, a run of six terms and a run of seven terms | proof by evaluation, **Lean** |
+| For five, six and seven terms, there are infinitely many runs, with arbitrarily large starts, and with arbitrarily large steps | proof, **Lean** |
 | In a run of five terms or more, `p` is a multiple of 10, so the last digit is constant | proof, **Lean** |
 | A run has at most 72 terms (so there are no arbitrarily long runs) | proof with a finite check, **Lean** |
 | Least starts for lengths 2, 3, 4, 5: 28, 262713, 4832865179, 677492519734578 | exhaustive computation, two separate programs; not in Lean |
 | 24 starts of length four below 10^10, 411 below 10^11; 20 starts of length five below 10^15 | exhaustive computation; not in Lean |
 | The least start of a run of six terms has between 28 and 39 digits: there is no core of length six for `t` up to 18, the six cores with `t = 19` (three steps) give no start shorter than the example, and no start has at most 27 digits when `t` is 20 to 26 | exhaustive computation (`cores.cpp` up to 16 digits, `cores_exact.cpp` from 17 to 19; for 20 to 26, two separately written programs: `code/codex_bound/` and `code/six_term_bound.cpp`); not in Lean |
+| The run of seven terms comes from a core of `t = 30` digits: s = 736220301950602607519802064896 = 2^48 3^27 7^3, B = 4517232625412376936856327398955, seven terms with digit product Q = 8063672485478400000; completed to 49 digits, the least start for this core | search `code/seven_term_cores.cpp`, not exhaustive; core and completion checked by `code/verify_seven_terms.py` |
 
-**Open:** is there a run of seven terms? What is the maximal length (it lies between 6 and 72)? What is the least start of a run of six terms?
+**Open:** is there a run of eight terms? What is the maximal length (it lies between 7 and 72)? What are the least starts of runs of six and of seven terms?
 
-To our knowledge no run of five or of six terms had been published before. See [PRIOR_WORK.md](PRIOR_WORK.md) for what was searched and what could not be. The work has not been peer reviewed.
+To our knowledge no run of five, six or seven terms had been published before. See [PRIOR_WORK.md](PRIOR_WORK.md) for what was searched and what could not be. The work has not been peer reviewed.
 
 ## Contents
 
@@ -59,6 +71,7 @@ lake comparator                 # compares Solution with Challenge, checks the a
 cd code
 python3 verify.py               # checks every number quoted here, about 1 min
 python3 verify_six_terms.py     # the run of six terms, with a minimal self-contained script
+python3 verify_seven_terms.py   # the run of seven terms, same kind of script
 python3 bound72.py              # the finite checks behind the bound 72, 1 s
 g++ -O3 -march=native -o cores cores.cpp
 ./cores 5 9                     # the core of the five-term run, under 1 s
@@ -73,15 +86,15 @@ The full five-term minimum takes about half an hour of CPU time in total, and th
 
 ## How the Lean proof goes
 
-The runs of five and six terms are evaluated by the kernel. The infinite families come from two rules on decimal blocks: writing ones in front, and writing `25` in front and `1` behind (the second rule is due to Sehoon Kim). For the bound, write `p = 10^k s` with `s` not divisible by ten and drop the last `k` digits, which are constant. The remaining numbers form a progression of step `s` without any zero digit, and with a constant digit product. According to whether 25 or 125 divides `s`, the kernel checks that one of the last four digits vanishes within 73 terms; the few numbers too short for this are checked directly. The axioms used are `propext`, `Classical.choice` and `Quot.sound`.
+The runs of five, six and seven terms are evaluated by the kernel. The infinite families come from two rules on decimal blocks: writing ones in front, and writing `25` in front and `1` behind (the second rule is due to Sehoon Kim). For the bound, write `p = 10^k s` with `s` not divisible by ten and drop the last `k` digits, which are constant. The remaining numbers form a progression of step `s` without any zero digit, and with a constant digit product. According to whether 25 or 125 divides `s`, the kernel checks that one of the last four digits vanishes within 73 terms; the few numbers too short for this are checked directly. The axioms used are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Contributions and use of AI
 
 **Valentin Strach** (Progresser en maths) chose and directed the work, asked for the infinite family and for a proof of minimality, confirmed the four-term minimum, the count 24 and the digit products of the five-term run with separately written programs, and made a separate bibliographic search. He is responsible for this repository.
 
-**Claude Opus 5.6** (Anthropic), working as an agent under his direction, designed and wrote the search programs, found the runs of five and six terms, and wrote the proofs, the Lean code and the texts. It wrote `code/six_term_bound.cpp`, the second check of the 28-digit bound.
+**Claude Opus 5.6** (Anthropic), working as an agent under his direction, designed and wrote the search programs, found the runs of five and six terms, and wrote the proofs, the Lean code and the texts. It wrote `code/six_term_bound.cpp`, the second check of the 28-digit bound. It wrote `code/seven_term_cores.cpp`, a parallel version of Codex's search program, and the ranking of the steps to try; the run of seven terms was found with it on Valentin Strach's computer.
 
-**Codex** (OpenAI), working as an agent for Valentin Strach, reproduced the six products and the six cores with `t = 19` with its own programs, and first proved by computation that no six-term start has at most 27 digits (`code/codex_bound/`).
+**Codex** (OpenAI), working as an agent for Valentin Strach, reproduced the six products and the six cores with `t = 19` with its own programs, and first proved by computation that no six-term start has at most 27 digits (`code/codex_bound/`). Its meet-in-the-middle search for cores, in four blocks, is the method of `code/seven_term_cores.cpp`.
 
 Earlier work this builds on: Bernard Schott, David A. Corneth, Amiram Eldar and Michel Marcus (OEIS A327750, A340907); Sehoon Kim, [digit-product-chains](https://github.com/sehoon-prolly/digit-product-chains) (runs of four terms, the rule for growing steps, Lean proof).
 
