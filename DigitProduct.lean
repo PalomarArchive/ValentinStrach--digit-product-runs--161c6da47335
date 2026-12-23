@@ -201,8 +201,8 @@ theorem unbounded_steps_six : ∀ N, ∃ n p, N < p ∧ Run 6 n p :=
   six_terms.unbounded_steps (k₀ := 38) (by decide) (by decide)
 
 /-- The run of seven terms. -/
-theorem seven_terms : Run 7 2888888888889451723262541237693685632739895599999
-    73622030195060260751980206489600000 := by
+theorem seven_terms : Run 7 2677888888882692839931678715536226581992467999
+    250519408302635609503265980416000 := by
   refine ⟨by decide, by decide, ?_⟩
   intro i hi
   match i, hi with
@@ -216,16 +216,16 @@ theorem seven_terms : Run 7 2888888888889451723262541237693685632739895599999
 
 /-- There are arbitrarily large starts of runs of seven terms: infinitely many such runs. -/
 theorem infinitely_many_seven :
-    ∀ N, ∃ n, N < n ∧ Run 7 n 73622030195060260751980206489600000 := by
+    ∀ N, ∃ n, N < n ∧ Run 7 n 250519408302635609503265980416000 := by
   intro N
-  refine ⟨ones (N + 1) * 10 ^ (48 + 1) + 2888888888889451723262541237693685632739895599999,
-    ?_, seven_terms.ones_append (k := 48) (by decide) (fun i hi => by omega) (N + 1)⟩
+  refine ⟨ones (N + 1) * 10 ^ (45 + 1) + 2677888888882692839931678715536226581992467999,
+    ?_, seven_terms.ones_append (k := 45) (by decide) (fun i hi => by omega) (N + 1)⟩
   have := le_ones (N + 1)
   omega
 
 /-- **Runs of seven terms with arbitrarily large step.** -/
 theorem unbounded_steps_seven : ∀ N, ∃ n p, N < p ∧ Run 7 n p :=
-  seven_terms.unbounded_steps (k₀ := 48) (by decide) (by decide)
+  seven_terms.unbounded_steps (k₀ := 45) (by decide) (by decide)
 
 /-- The common product of a run of at least two terms is even. -/
 theorem Run.even {L n p : Nat} (h : Run L n p) (hL : 2 ≤ L) : p % 2 = 0 := by

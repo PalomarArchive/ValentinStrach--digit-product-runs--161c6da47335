@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $P(n)$ be the product of the decimal digits of $n$, and iterate $n\mapsto n+P(n)$. OEIS sequences A327750 and A340907 list the starts of two and of three successive terms with the same nonzero digit product, and B.~Schott asked in 2021 whether longer runs exist. We show by exhaustive computation that the least starts of runs of length $2,3,4,5$ are $28$, $262713$, $4832865179$ and $677492519734578$. We exhibit a run of length six, whose terms have $39$ digits, and a run of length seven, whose terms have $49$ digits. We prove that there are runs of length five, six and seven with arbitrarily large start and with arbitrarily large step, that the digit product of any run of length at least five is a multiple of ten, and that no run has more than $72$ terms. These statements, except for the minimality of the starts, are formalised in Lean~4. The least start of a run of length six has between $28$ and $39$ digits. To our knowledge no run of length five, six or seven had been published before; we do not know whether a run of length eight exists.
+Let $P(n)$ be the product of the decimal digits of $n$, and iterate $n\mapsto n+P(n)$. OEIS sequences A327750 and A340907 list the starts of two and of three successive terms with the same nonzero digit product, and B.~Schott asked in 2021 whether longer runs exist. We show by exhaustive computation that the least starts of runs of length $2,3,4,5$ are $28$, $262713$, $4832865179$ and $677492519734578$. We exhibit a run of length six, whose terms have $39$ digits, and a run of length seven, whose terms have $46$ digits. We prove that there are runs of length five, six and seven with arbitrarily large start and with arbitrarily large step, that the digit product of any run of length at least five is a multiple of ten, and that no run has more than $72$ terms. These statements, except for the minimality of the starts, are formalised in Lean~4. The least start of a run of length six has between $28$ and $39$ digits. To our knowledge no run of length five, six or seven had been published before; we do not know whether a run of length eight exists.
 \end{abstract}
 
 \section{Definitions}
@@ -118,23 +118,23 @@ For each core we take the least start: the fewest common digits, then the smalle
 
 Suppose now that $n$ has $D\le27$ digits, so $t\le26$. If the block $B$ had at most $t$ digits, $n$ would have $N=t+k$ digits, $p\ge10^{N-1}$, while $n$ contains a $5$ and an even digit, so $P(n)\le40\cdot9^{N-2}<10^{N-1}$ for $N\ge16$. Hence $B$ has $t+1$ nonzero digits and $Q=10^ks/R$, where $R$ is the product of the $D-t-1$ digits outside the block. For $20\le t\le26$ two separately written programs exclude every such start. Codex\textquoteright s \texttt{codex\_bound/reduce.cpp} discards all but $34$ of the $22295$ steps by weighted inequalities on the exponents of $2,3,5,7$ along the graph of carries, and \texttt{fast.cpp} enumerates the $34$ remaining steps. Our \texttt{six\_term\_bound.cpp} lists the admissible $Q$ explicitly, uses unconstrained integer weights, and enumerates the $96$ steps it cannot discard. Neither finds a core. Hence the least start has at least $28$ and at most $39$ digits. This is a computer-assisted result, not formalised.
 
-\paragraph{Length seven.} We ranked the $7$-smooth steps $s$ with $24\le t\le30$ by an estimate of the expected number of cores per unit of computing cost, and ran the meet-in-the-middle search of Codex in four blocks, in a parallel version (\texttt{code/seven\_term\_cores.cpp}), on the best ranked steps. This search is not exhaustive. It found the core
-\[s=736220301950602607519802064896=2^{48}\cdot3^{27}\cdot7^3,\qquad B_0=4517232625412376936856327398955,\]
-with $t=30$ and $Q=8063672485478400000$: the seven numbers $B_0+is$, $0\le i\le6$, have digit product $Q$, and $B_0+7s$ does not. Here $10^ks/Q=2^{34}3^{12}\cdot10^{k-5}$ with $k\ge5$; the fewest common digits are obtained with $k=5$: six nines for $3^{12}$ and twelve digits for $2^{34}=2\cdot8^{11}$. Taking $2888888888889$ on the left and $99999$ on the right gives the run of length seven
+\paragraph{Length seven.} We ranked the $7$-smooth steps $s$ with $24\le t\le30$ by an estimate of the expected number of cores per unit of computing cost, and ran the meet-in-the-middle search of Codex in four blocks, in a parallel version (\texttt{code/seven\_term\_cores.cpp}), on the best ranked steps. This search is not exhaustive. It first found two cores for the step $2^{48}\cdot3^{27}\cdot7^3$, which give runs of length seven with $49$ digits and step $2^{53}\cdot3^{27}\cdot5^5\cdot7^3$, and then the core
+\[s=250519408302635609503265980416=2^{44}\cdot3^{25}\cdot7^5,\qquad B_0=2692839931678715536226581992467,\]
+with $t=30$ and $Q=34835065137266688000$: the seven numbers $B_0+is$, $0\le i\le6$, have digit product $Q$, and $B_0+7s$ does not. As $5^3\mid Q$, we need $k\ge3$; with $k=3$, $10^ks/Q=2^{26}\cdot3^7\cdot7^2$, whose least number of digits is fifteen ($2,6,7,7$, eight eights and three nines). Taking $267788888888$ on the left and $999$ on the right gives the run of length seven
 \begin{center}\small
 \begin{tabular}{r}
 \toprule
-2888888888889451723262541237693685632739895599999\\
-2888888888889525345292736297954437612946385199999\\
-2888888888889598967322931358215189593152874799999\\
-2888888888889672589353126418475941573359364399999\\
-2888888888889746211383321478736693553565853999999\\
-2888888888889819833413516538997445533772343599999\\
-2888888888889893455443711599258197513978833199999\\
+2677888888882692839931678715536226581992467999\\
+2677888888882943359339981351145729847972883999\\
+2677888888883193878748283986755233113953299999\\
+2677888888883444398156586622364736379933715999\\
+2677888888883694917564889257974239645914131999\\
+2677888888883945436973191893583742911894547999\\
+2677888888884195956381494529193246177874963999\\
 \bottomrule
 \end{tabular}
 \end{center}
-with digit product and step $p=s\cdot10^5=2^{53}\cdot3^{27}\cdot5^5\cdot7^3$. Neither $n-p$ nor $n+7p$ has digit product $p$. This is the least start for this core. The same step has a second core, $B_0'=4517232627412376936856325398955$ (two digits exchanged), which gives a slightly larger start; other cores may give shorter starts. All seven terms have $49$ digits, so Proposition~\ref{inf} applies again: there are runs of length seven with arbitrarily large start, and with arbitrarily large step.
+with digit product and step $p=s\cdot10^3=2^{47}\cdot3^{25}\cdot5^3\cdot7^5$. Neither $n-p$ nor $n+7p$ has digit product $p$. This is the least start for this core; other cores may give shorter starts. All seven terms have $46$ digits, so Proposition~\ref{inf} applies again: there are runs of length seven with arbitrarily large start, and with arbitrarily large step.
 
 \section{Formalisation}
 The repository \cite{repo} contains a Lean~4 development in core Lean, without Mathlib. It proves the existence of the runs of length four, five, six and seven given above, Proposition~\ref{inf} and its analogues for lengths six and seven, Lemmas~\ref{even} and~\ref{ten} and Theorem~\ref{max}. The finite checks of Theorem~\ref{max} are evaluated by the kernel; the axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The minimality of the starts, the counts, the lower bound on starts of length six and the search for cores of length seven are computations and are \emph{not} formalised.
