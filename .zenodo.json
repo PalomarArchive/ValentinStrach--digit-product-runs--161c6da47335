@@ -2,16 +2,40 @@
   "title": "Runs of integers with a constant digit product: six terms, and at most 72",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-22",
+  "publication_date": "2026-12-23",
   "language": "eng",
   "access_right": "open",
   "license": "apache-2.0",
-  "creators": [{"name": "Strach, Valentin", "affiliation": "Progresser en maths"}],
-  "description": "<p>Let P(n) be the product of the decimal digits of n, and iterate n &rarr; n + P(n). We give the least starts of runs of two to five successive terms with the same nonzero digit product (28, 262713, 4832865179, 677492519734578, by exhaustive computation), give a run of six terms whose terms have 39 digits (start 355555557718363769724543983115779999999), prove that there are runs of five and of six terms with arbitrarily large start and with arbitrarily large step, and prove that no run has more than 72 terms. The existence of the runs of five and six terms, the infinite families and the bound are formalised in Lean 4. Whether a run of seven terms exists is open, to our knowledge.</p><p>Contributions: the work was directed by Valentin Strach, who checked numerical results with separately written programs. The searches, programs, proofs, Lean code and text were produced by Claude Opus 5.6 (Anthropic) under his direction. Not peer reviewed.</p>",
-  "keywords": ["digit product", "arithmetic progressions", "OEIS A340907", "OEIS A327750", "Lean 4", "computer-assisted proof"],
+  "creators": [
+    {
+      "name": "Strach, Valentin",
+      "affiliation": "Progresser en maths"
+    }
+  ],
+  "description": "<p>Let P(n) be the product of the decimal digits of n, and iterate n &rarr; n + P(n). We give the least starts of runs of two to five successive terms with the same nonzero digit product (28, 262713, 4832865179, 677492519734578, by exhaustive computation), give a run of six terms whose terms have 39 digits (start 355555557718363769724543983115779999999), show by exhaustive computation with two separately written programs that the least start of a run of six terms has between 28 and 39 digits, prove that there are runs of five and of six terms with arbitrarily large start and with arbitrarily large step, and prove that no run has more than 72 terms. The existence of the runs of five and six terms, the infinite families and the bound are formalised in Lean 4. Whether a run of seven terms exists is open, to our knowledge.</p><p>Contributions: the work was directed by Valentin Strach, who checked numerical results with separately written programs. The searches, programs, proofs, Lean code and text were produced by Claude Opus 5.6 (Anthropic) under his direction. The first verification of the 28-digit bound was made by Codex (OpenAI); Claude confirmed it with a separately written program. Not peer reviewed.</p>",
+  "keywords": [
+    "digit product",
+    "arithmetic progressions",
+    "OEIS A340907",
+    "OEIS A327750",
+    "Lean 4",
+    "computer-assisted proof"
+  ],
   "related_identifiers": [
-    {"identifier": "https://oeis.org/A340907", "relation": "references", "scheme": "url"},
-    {"identifier": "https://github.com/sehoon-prolly/digit-product-chains", "relation": "references", "scheme": "url"},
-    {"identifier": "https://progresser-en-maths.com/produit-des-chiffres/", "relation": "isSupplementedBy", "scheme": "url"}
+    {
+      "identifier": "https://oeis.org/A340907",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/sehoon-prolly/digit-product-chains",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://progresser-en-maths.com/produit-des-chiffres/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
   ]
 }
