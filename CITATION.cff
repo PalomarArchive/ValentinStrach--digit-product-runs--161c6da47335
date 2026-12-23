@@ -13,6 +13,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25548799
     description: Version 1.0.0
+  - type: doi
+    value: 10.5281/zenodo.25557351
+    description: Version 1.1.0 (run of seven terms, 46 digits)
 license: Apache-2.0
 repository-code: "https://github.com/ValentinStrach/digit-product-runs"
 url: "https://progresser-en-maths.com/produit-des-chiffres/"
