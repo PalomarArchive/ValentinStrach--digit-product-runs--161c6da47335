@@ -44,7 +44,7 @@ sources:
     id: "https://github.com/sehoon-prolly/digit-product-chains"
     authors: ["Sehoon Kim"]
     type: other
-    relationship: adapts
+    relationship: other
     note: >-
       Two distinct contributions of this work are relevant here. First, a precedent: runs of four
       terms, with arbitrarily large steps, which the present results extend to five, six and seven
