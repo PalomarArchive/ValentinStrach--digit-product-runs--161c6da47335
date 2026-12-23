@@ -22,3 +22,5 @@ Times are UTC, 22 December 2026. The commit dates of this repository are later t
 | 22:12 | Search at `t = 19` complete (`data/six_term_cores_t_19.log`): six cores, three steps; none gives a start shorter than 39 digits. The least six-term start has between 21 and 39 digits |
 | 23 Dec, 00:53 | Codex (OpenAI, for Valentin Strach) hands over a computation excluding every six-term start of at most 27 digits (`code/codex_bound/`) |
 | 23 Dec, 01:25 | A separately written program (`code/six_term_bound.cpp`, Claude) confirms it (`data/six_term_bound/`). The least six-term start has between 28 and 39 digits |
+| 22 Dec, 23:11 | Submitted to the Palomar registry by Valentin Strach (commit ed7bcdb) |
+| 23 Dec, 01:34 | Problem "seven terms" submitted to Left to Solve by Valentin Strach (reference P-0127, under review) |
